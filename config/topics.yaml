@@ -1,0 +1,251 @@
+# Banco de temas. Cada roteiro só pode afirmar o que está em "facts" (validado automaticamente:
+# todo número do roteiro precisa aparecer em algum fato). Revise/adicione fatos com fontes confiáveis.
+# keywords_pt: usadas para casar com tendências. media_query: busca de vídeo (inglês) no Pexels.
+
+topics:
+  - id: atividade_fisica_150
+    title: "Quanto exercício por semana a OMS recomenda?"
+    keywords_pt: [exercício, academia, caminhada, atividade física, sedentarismo, treino]
+    media_query: [people walking park, woman jogging, cycling city]
+    pubmed_query: "physical activity guidelines adults"
+    facts:
+      - id: f1
+        text: "A OMS recomenda que adultos façam de 150 a 300 minutos por semana de atividade física moderada, ou de 75 a 150 minutos de atividade vigorosa."
+        source: "OMS – Atividade física (2020)"
+        url: https://www.who.int/news-room/fact-sheets/detail/physical-activity
+      - id: f2
+        text: "A OMS também recomenda exercícios de fortalecimento muscular em 2 ou mais dias por semana."
+        source: "OMS – Atividade física (2020)"
+        url: https://www.who.int/news-room/fact-sheets/detail/physical-activity
+      - id: f3
+        text: "Segundo a OMS, qualquer quantidade de atividade física é melhor do que nenhuma."
+        source: "OMS – Diretrizes de atividade física (2020)"
+        url: https://www.who.int/publications/i/item/9789240015128
+
+  - id: ultraprocessados
+    title: "O que o Guia Alimentar diz sobre ultraprocessados"
+    keywords_pt: [ultraprocessados, alimentação, comida, salgadinho, refrigerante, dieta]
+    media_query: [fresh vegetables market, cooking healthy food, fruits kitchen]
+    pubmed_query: "ultra-processed food"
+    facts:
+      - id: f1
+        text: "A regra de ouro do Guia Alimentar para a População Brasileira é preferir alimentos in natura ou minimamente processados e preparações culinárias a alimentos ultraprocessados."
+        source: "Ministério da Saúde – Guia Alimentar (2014)"
+        url: https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf
+      - id: f2
+        text: "O Guia Alimentar recomenda evitar alimentos ultraprocessados, como biscoitos recheados, salgadinhos de pacote e refrigerantes."
+        source: "Ministério da Saúde – Guia Alimentar (2014)"
+        url: https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf
+      - id: f3
+        text: "Ler a lista de ingredientes ajuda: listas longas com nomes pouco familiares costumam indicar um produto ultraprocessado."
+        source: "Ministério da Saúde – Guia Alimentar (2014)"
+        url: https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf
+
+  - id: acucar_livre
+    title: "Quanto açúcar a OMS considera o limite?"
+    keywords_pt: [açúcar, doce, refrigerante, suco, sobremesa]
+    media_query: [sugar cubes, glass of water, fruit bowl]
+    pubmed_query: "free sugars intake"
+    facts:
+      - id: f1
+        text: "A OMS recomenda que os açúcares livres fiquem abaixo de 10% da energia diária, e sugere que menos de 5% traz benefícios adicionais."
+        source: "OMS – Alimentação saudável"
+        url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+      - id: f2
+        text: "Açúcares livres incluem o açúcar adicionado aos alimentos e o açúcar presente em mel, xaropes e sucos de fruta."
+        source: "OMS – Alimentação saudável"
+        url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+      - id: f3
+        text: "O Guia Alimentar recomenda a água como bebida principal no dia a dia."
+        source: "Ministério da Saúde – Guia Alimentar (2014)"
+        url: https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf
+
+  - id: frutas_verduras_400g
+    title: "400 gramas: a meta diária de frutas e verduras"
+    keywords_pt: [frutas, verduras, legumes, fibra, salada, feira]
+    media_query: [fresh fruits, vegetables cutting board, salad preparation]
+    pubmed_query: "fruit and vegetable intake"
+    facts:
+      - id: f1
+        text: "A OMS recomenda consumir pelo menos 400 gramas, ou 5 porções, de frutas e hortaliças por dia."
+        source: "OMS – Alimentação saudável"
+        url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+      - id: f2
+        text: "Batata, mandioca e outras raízes amiláceas não entram na conta das 5 porções de frutas e hortaliças da OMS."
+        source: "OMS – Alimentação saudável"
+        url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+      - id: f3
+        text: "Incluir hortaliças nas refeições e frutas frescas como lanche são formas práticas sugeridas pela OMS de aumentar o consumo."
+        source: "OMS – Alimentação saudável"
+        url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+
+  - id: sal_5g
+    title: "O limite de sal por dia é menor do que você imagina"
+    keywords_pt: [sal, sódio, pressão alta, hipertensão, tempero]
+    media_query: [salt shaker, herbs spices kitchen, cooking vegetables pan]
+    pubmed_query: "sodium reduction"
+    facts:
+      - id: f1
+        text: "A OMS recomenda consumir menos de 5 gramas de sal por dia, o que equivale a cerca de uma colher de chá."
+        source: "OMS – Redução do sódio"
+        url: https://www.who.int/news-room/fact-sheets/detail/sodium-reduction
+      - id: f2
+        text: "Grande parte do sódio consumido vem de alimentos processados e ultraprocessados, não só do saleiro."
+        source: "OMS – Redução do sódio"
+        url: https://www.who.int/news-room/fact-sheets/detail/sodium-reduction
+      - id: f3
+        text: "Usar ervas e especiarias no lugar de parte do sal é uma forma de dar sabor sugerida pela OMS."
+        source: "OMS – Alimentação saudável"
+        url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+
+  - id: comer_com_atencao
+    title: "Comer com atenção: o conselho do Guia Alimentar"
+    keywords_pt: [comer rápido, ansiedade, refeição, celular, fome]
+    media_query: [family dinner table, person eating slowly, homemade meal]
+    pubmed_query: "mindful eating"
+    facts:
+      - id: f1
+        text: "O Guia Alimentar recomenda comer com regularidade e atenção, em ambientes apropriados e, sempre que possível, com companhia."
+        source: "Ministério da Saúde – Guia Alimentar (2014)"
+        url: https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf
+      - id: f2
+        text: "O Guia sugere evitar comer em frente à televisão ou ao celular, porque a distração dificulta perceber a saciedade."
+        source: "Ministério da Saúde – Guia Alimentar (2014)"
+        url: https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf
+      - id: f3
+        text: "Comer devagar e mastigar bem ajuda a aproveitar a refeição e a perceber os sinais do corpo, segundo o Guia Alimentar."
+        source: "Ministério da Saúde – Guia Alimentar (2014)"
+        url: https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf
+
+  - id: imc_cintura
+    title: "IMC e circunferência da cintura: o que significam"
+    keywords_pt: [imc, peso, obesidade, sobrepeso, barriga, cintura]
+    media_query: [measuring tape, doctor consultation, healthy lifestyle]
+    pubmed_query: "waist circumference body mass index"
+    facts:
+      - id: f1
+        text: "Para adultos, a OMS define sobrepeso como IMC igual ou maior que 25 e obesidade como IMC igual ou maior que 30."
+        source: "OMS – Obesidade e sobrepeso"
+        url: https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight
+      - id: f2
+        text: "O IMC é calculado dividindo o peso em quilos pela altura em metros ao quadrado."
+        source: "OMS – Obesidade e sobrepeso"
+        url: https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight
+      - id: f3
+        text: "O IMC é uma medida de triagem e não avalia sozinho a saúde de uma pessoa; a avaliação deve ser feita por um profissional de saúde."
+        source: "OMS – Obesidade e sobrepeso"
+        url: https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight
+
+  - id: obesidade_doenca_cronica
+    title: "Obesidade é uma doença crônica, não falta de força de vontade"
+    keywords_pt: [obesidade, peso, preconceito, gordofobia, tratamento]
+    media_query: [doctor talking patient, supportive conversation, healthy walk]
+    pubmed_query: "obesity chronic disease management"
+    facts:
+      - id: f1
+        text: "A OMS descreve a obesidade como uma doença crônica complexa."
+        source: "OMS – Obesidade e sobrepeso"
+        url: https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight
+      - id: f2
+        text: "Segundo a OMS, as causas da obesidade envolvem o ambiente, fatores psicossociais e genéticos, e não apenas escolhas individuais."
+        source: "OMS – Obesidade e sobrepeso"
+        url: https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight
+      - id: f3
+        text: "O tratamento da obesidade deve ser acompanhado por profissionais de saúde; o SUS oferece atendimento na Atenção Primária."
+        source: "Ministério da Saúde – Obesidade"
+        url: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/o/obesidade
+
+  - id: sono_7h
+    title: "Dormir pouco também pesa na saúde"
+    keywords_pt: [sono, insônia, dormir, cansaço, descanso]
+    media_query: [person sleeping bed, night bedroom calm, morning stretch]
+    pubmed_query: "sleep duration obesity"
+    facts:
+      - id: f1
+        text: "O CDC indica que adultos precisam de 7 horas ou mais de sono por noite."
+        source: "CDC – Sono"
+        url: https://www.cdc.gov/sleep/about/index.html
+      - id: f2
+        text: "Dormir pouco de forma frequente está associado a maior risco de obesidade, diabetes tipo 2 e doenças do coração, segundo o CDC."
+        source: "CDC – Sono"
+        url: https://www.cdc.gov/sleep/about/index.html
+      - id: f3
+        text: "Manter horários regulares para dormir e acordar e evitar telas antes de deitar são hábitos recomendados pelo CDC."
+        source: "CDC – Sono"
+        url: https://www.cdc.gov/sleep/about/index.html
+
+  - id: detox_mito
+    title: "Detox milagroso? O que a ciência diz"
+    keywords_pt: [detox, suco verde, chá, emagrecer rápido, dieta da moda]
+    media_query: [green juice glass, liver anatomy illustration, glass of water]
+    pubmed_query: "detox diet"
+    facts:
+      - id: f1
+        text: "O NCCIH, órgão de saúde dos Estados Unidos, afirma que não há evidências convincentes de que dietas ou produtos detox eliminem toxinas do corpo."
+        source: "NCCIH – Detoxes and cleanses"
+        url: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+      - id: f2
+        text: "O próprio corpo já elimina substâncias indesejadas por meio de órgãos como fígado e rins."
+        source: "NCCIH – Detoxes and cleanses"
+        url: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+      - id: f3
+        text: "Alguns produtos vendidos como detox podem causar efeitos adversos, segundo o NCCIH."
+        source: "NCCIH – Detoxes and cleanses"
+        url: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+
+  - id: perda_gradual_5_10
+    title: "Por que perder peso devagar faz sentido"
+    keywords_pt: [emagrecer, perder peso, dieta, efeito sanfona, meta]
+    media_query: [healthy breakfast, woman walking stairs, meal prep containers]
+    pubmed_query: "weight loss maintenance"
+    facts:
+      - id: f1
+        text: "Segundo o CDC, uma perda de peso modesta, de 5% a 10% do peso corporal, pode trazer benefícios à saúde, como melhora da pressão e da glicemia."
+        source: "CDC – Losing weight"
+        url: https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html
+      - id: f2
+        text: "O CDC observa que quem perde peso de forma gradual e constante tem mais chance de manter o resultado."
+        source: "CDC – Losing weight"
+        url: https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html
+      - id: f3
+        text: "Mudanças de hábito sustentáveis na alimentação e na atividade física são a base recomendada, e não dietas restritivas de curto prazo."
+        source: "CDC – Losing weight"
+        url: https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html
+
+  - id: tempo_sentado
+    title: "Ficar muito tempo sentado: o que fazer"
+    keywords_pt: [sedentarismo, trabalho, escritório, home office, sentado]
+    media_query: [office stretching, standing desk, taking stairs]
+    pubmed_query: "sedentary behaviour"
+    facts:
+      - id: f1
+        text: "A OMS recomenda limitar o tempo sedentário e substituí-lo por atividade física de qualquer intensidade."
+        source: "OMS – Diretrizes de atividade física (2020)"
+        url: https://www.who.int/publications/i/item/9789240015128
+      - id: f2
+        text: "Segundo a OMS, muito tempo sedentário está associado a piores desfechos de saúde."
+        source: "OMS – Atividade física (2020)"
+        url: https://www.who.int/news-room/fact-sheets/detail/physical-activity
+      - id: f3
+        text: "Levantar, alongar ou caminhar um pouco ao longo do dia são formas simples de interromper o tempo sentado."
+        source: "OMS – Diretrizes de atividade física (2020)"
+        url: https://www.who.int/publications/i/item/9789240015128
+
+  - id: medicamentos_com_prescricao
+    title: "Remédio para emagrecer: só com acompanhamento médico"
+    keywords_pt: [caneta, remédio para emagrecer, medicamento, anvisa, falsificado]
+    media_query: [doctor prescription consultation, pharmacy shelf, doctor patient talk]
+    pubmed_query: "anti-obesity medication safety"
+    facts:
+      - id: f1
+        text: "Medicamentos para tratar a obesidade devem ser usados apenas com prescrição e acompanhamento de um profissional de saúde."
+        source: "Anvisa"
+        url: https://www.gov.br/anvisa/pt-br
+      - id: f2
+        text: "A Anvisa já emitiu alertas sobre medicamentos falsificados e vendidos de forma irregular pela internet."
+        source: "Anvisa – Alertas"
+        url: https://www.gov.br/anvisa/pt-br
+      - id: f3
+        text: "Medicamento não substitui mudanças de hábito; o tratamento costuma combinar alimentação, atividade física e acompanhamento."
+        source: "Ministério da Saúde – Obesidade"
+        url: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/o/obesidade

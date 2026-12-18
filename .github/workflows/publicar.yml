@@ -1,0 +1,99 @@
+name: publicar
+
+on:
+  schedule:
+    # De hora em hora (UTC). Os horários reais ficam em config/config.yaml (schedule.slots).
+    - cron: "2 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Modo (vazio = config): off, artifact, inbox, direct"
+        required: false
+        default: ""
+      offline:
+        description: "Teste sem IA/rede (roteiro dos fatos + fundo gerado)"
+        type: boolean
+        default: false
+      topic:
+        description: "Forçar tema (id em config/topics.yaml)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: saudebot
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      due: ${{ steps.g.outputs.due }}
+      slot: ${{ steps.g.outputs.slot }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "due=true" >> "$GITHUB_OUTPUT"; echo "slot=" >> "$GITHUB_OUTPUT"
+          else
+            pip install -q pyyaml tzdata
+            python -m saudebot gate
+          fi
+
+  run:
+    needs: gate
+    if: needs.gate.outputs.due == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: FFmpeg e fontes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-montserrat fonts-dejavu-core > /dev/null
+          fc-cache -f > /dev/null
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/saudebot
+          key: modelos-v1
+      - name: Gerar e publicar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+          SAUDEBOT_GIT_SYNC: "1"
+        run: |
+          git config user.name "saudebot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ARGS=""
+          [ -n "${{ needs.gate.outputs.slot }}" ] && ARGS="$ARGS --slot ${{ needs.gate.outputs.slot }}"
+          [ -n "${{ inputs.mode }}" ] && ARGS="$ARGS --mode ${{ inputs.mode }}"
+          [ "${{ inputs.offline }}" = "true" ] && ARGS="$ARGS --offline"
+          [ -n "${{ inputs.topic }}" ] && ARGS="$ARGS --topic ${{ inputs.topic }}"
+          python -m saudebot run $ARGS
+      - name: Vídeo para revisão (apaga sozinho em 2 dias)
+        if: always() && hashFiles('out/*.mp4') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ github.run_id }}
+          path: out/
+          retention-days: 2
+      - name: Salvar histórico e limpar
+        if: always()
+        run: |
+          rm -rf out /tmp/saudebot_*
+          git add data
+          git diff --cached --quiet || git commit -q -m "histórico ${{ github.run_id }}"
+          for i in 1 2 3; do git push -q && break; git pull -q --rebase -X theirs; done

@@ -1,0 +1,94 @@
+﻿# Configuração principal do sistema. Edite e faça commit: a próxima execução usa os novos valores.
+
+timezone: America/Sao_Paulo
+
+schedule:
+  enabled: true
+  # Horários de publicação (horário de Brasília). Adicione ou remova para mudar a frequência.
+  slots: ["09:00", "13:00", "19:00"]
+  # Atraso máximo aceito após o horário (o cron do GitHub pode atrasar).
+  window_minutes: 150
+  # Tentativas por horário antes de desistir (reintentos controlados, 1 por hora).
+  max_attempts: 2
+
+publishing:
+  # off      -> só gera e valida, não entrega nada
+  # artifact -> vídeo fica como artefato do GitHub Actions por 2 dias (para postar à mão)
+  # inbox    -> envia como rascunho para a caixa de entrada do TikTok (você toca em "Publicar")
+  # direct   -> publicação direta (app não auditado: só SELF_ONLY / conta privada)
+  mode: artifact
+  privacy_level: SELF_ONLY        # PUBLIC_TO_EVERYONE só funciona com app auditado pelo TikTok
+  is_aigc: true                   # rotula como conteúdo gerado por IA (narração sintética)
+  disable_comment: false
+  disable_duet: true
+  disable_stitch: true
+  max_posts_per_day: 3
+  status_poll_seconds: 120
+
+ai:
+  # Ordem de preferência. Se um modelo não existir (404) tenta o próximo.
+  models: ["gemini-flash-lite-latest", "gemini-flash-latest"]
+  # Limites próprios, ABAIXO da cota gratuita, para nunca chegar perto dela.
+  max_calls_per_day: 12
+  max_calls_per_run: 5
+  temperature: 0.6
+  timeout_seconds: 90
+  # Sem IA disponível (sem chave / cota esgotada): pause = não publica nesse horário.
+  on_unavailable: pause
+
+tts:
+  engine: piper                   # piper (local, grátis, sem cota) | gemini (usa cota da IA)
+  piper_voice: pt_BR-faber-medium
+  piper_length_scale: 0.95        # < 1 = fala um pouco mais rápida
+  gemini_model: gemini-2.5-flash-preview-tts
+  gemini_voice: Kore
+  sentence_pause_seconds: 0.18
+
+media:
+  provider: pexels                # pexels | none (fundo gráfico gerado)
+  max_requests_per_run: 6
+  max_requests_per_month: 3000    # limite próprio (Pexels permite 20.000/mês)
+  clips_per_video: 4
+  reuse_cooldown: 300             # não reutiliza os últimos N clipes
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  crf: 21
+  max_seconds: 90
+  brand_handle: "@equilibrio.diario.saude"
+
+subtitles:
+  font: Montserrat ExtraBold
+  fallback_font: DejaVu Sans
+  size: 80
+  words_per_chunk: 3
+  uppercase: true
+
+transcription:
+  enabled: true                   # transcreve a narração e mede a qualidade (WER)
+  model: tiny
+  max_wer: 0.45
+  block_on_fail: false
+
+content:
+  topic_cooldown_days: 20
+  script_min_words: 60
+  script_max_words: 160
+  disclaimer: "Conteúdo educativo. Não substitui consulta com profissional de saúde."
+  fixed_hashtags: ["#saude", "#educacaoemsaude"]
+
+trends:
+  feeds:
+    - name: google_trends_br
+      url: https://trends.google.com/trending/rss?geo=BR
+    - name: agencia_brasil_saude
+      url: https://agenciabrasil.ebc.com.br/rss/saude/feed.xml
+    - name: oms_noticias
+      url: https://www.who.int/rss-feeds/news-english.xml
+  pubmed_max_results: 5
+
+retries:
+  http_attempts: 3
+  backoff_seconds: 4

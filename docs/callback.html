@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autorização – Equilíbrio Diário</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#123}
+code{display:block;word-break:break-all;background:#eef6f5;padding:12px;border-radius:8px}</style></head>
+<body><h1>Autorização recebida</h1>
+<p>Copie o código abaixo e cole no assistente <code style="display:inline;padding:2px 6px">tools/tiktok_auth.py exchange</code>.
+Ele expira em poucos minutos e só funciona uma vez.</p>
+<code id="c">(nenhum código na URL)</code>
+<script>
+  const p = new URLSearchParams(location.search);
+  if (p.get("code")) document.getElementById("c").textContent = p.get("code");
+  else if (p.get("error")) document.getElementById("c").textContent = "Erro: " + p.get("error") + " " + (p.get("error_description") || "");
+  history.replaceState(null, "", location.pathname); // não deixa o código no histórico
+</script></body></html>
