@@ -1,0 +1,17 @@
+{
+  "pauses": {},
+  "slots": {
+    "2026-12-18": {
+      "manual-2000": {
+        "attempts": 1,
+        "status": "delivered",
+        "updated": "2026-12-18T23:00:55+00:00"
+      }
+    }
+  },
+  "usage": {
+    "2026-12-18": {
+      "gemini": 2
+    }
+  }
+}
