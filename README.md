@@ -16,8 +16,8 @@ Sistema autónomo que se ejecuta en **GitHub Actions** (gratis, sin depender de 
 | modo | qué hace | requisitos |
 |---|---|---|
 | `off` | genera y valida, no entrega nada | ninguno |
-| `artifact` (actual) | deja el video 2 días como artefacto del workflow para publicarlo a mano | ninguno |
-| `inbox` | lo envía como borrador a la bandeja del TikTok; tú tocas "Publicar" | app de TikTok for Developers con `video.upload` |
+| `artifact` | deja el video 2 días como artefacto del workflow para publicarlo a mano | ninguno |
+| `inbox` (**actual**) | lo envía como borrador a tu TikTok y crea un aviso en GitHub con la descripción lista para copiar; tú tocas "Publicar". Sin credenciales de TikTok, deja el video como artefacto | app de TikTok for Developers con `video.upload` |
 | `direct` | publicación directa | app **auditada** para que sea pública; sin auditar solo `SELF_ONLY` |
 
 ## Frecuencia

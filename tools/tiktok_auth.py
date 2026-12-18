@@ -12,7 +12,7 @@ import urllib.parse
 
 import requests
 
-SCOPES = "user.info.basic,video.upload,video.publish"
+SCOPES = "user.info.basic,video.upload"  # só rascunhos (modo inbox)
 
 
 def main() -> None:

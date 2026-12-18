@@ -16,7 +16,11 @@ publishing:
   # artifact -> vídeo fica como artefato do GitHub Actions por 2 dias (para postar à mão)
   # inbox    -> envia como rascunho para a caixa de entrada do TikTok (você toca em "Publicar")
   # direct   -> publicação direta (app não auditado: só SELF_ONLY / conta privada)
-  mode: artifact
+  mode: inbox
+  # Sem credenciais do TikTok configuradas, o modo inbox entrega como "artifact" (não perde o vídeo).
+  fallback_without_tiktok: artifact
+  # Cria um aviso (Issue do GitHub) com a legenda pronta para copiar no celular.
+  notify_issue: true
   privacy_level: SELF_ONLY        # PUBLIC_TO_EVERYONE só funciona com app auditado pelo TikTok
   is_aigc: true                   # rotula como conteúdo gerado por IA (narração sintética)
   disable_comment: false

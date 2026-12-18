@@ -28,6 +28,14 @@ class TikTokError(RuntimeError):
     pass
 
 
+class PendingDraftsFull(TikTokError):
+    """Já existem 5 rascunhos sem publicar nas últimas 24 h (limite oficial)."""
+
+
+def has_credentials() -> bool:
+    return all(secret(k) for k in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"))
+
+
 def refresh_access_token() -> str:
     ck, cs, rt = secret("TIKTOK_CLIENT_KEY"), secret("TIKTOK_CLIENT_SECRET"), secret("TIKTOK_REFRESH_TOKEN")
     if not (ck and cs and rt):
@@ -66,6 +74,8 @@ def _api(token: str, path: str, body: dict) -> dict:
         if r.status_code == 429 or code == "rate_limit_exceeded":
             time.sleep(15 * (attempt + 1))
             continue
+        if code == "spam_risk_too_many_pending_share":
+            raise PendingDraftsFull("5 rascunhos sem publicar no TikTok nas últimas 24 h")
         if code not in ("ok", ""):
             raise TikTokError(f"{path}: {code} {d.get('error', {}).get('message', '')}")
         return d.get("data", {})

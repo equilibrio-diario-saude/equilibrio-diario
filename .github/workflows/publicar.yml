@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: saudebot
@@ -73,6 +74,7 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
           SAUDEBOT_GIT_SYNC: "1"
         run: |
           git config user.name "saudebot"

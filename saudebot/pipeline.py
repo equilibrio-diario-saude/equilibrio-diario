@@ -7,7 +7,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from . import audio, media, research, tiktok, validator, video, writer
+from . import audio, media, notify, research, tiktok, validator, video, writer
 from .core import (ROOT, History, QuotaExceeded, QuotaGuard, State, git_checkpoint, log,
                    load_topics, normalize_text, now_utc, record_error, sha)
 from .gemini import Gemini, GeminiUnavailable
@@ -149,6 +149,12 @@ def _deliver(cfg, state, entry, final: Path, caption: str, mode: str) -> str:
     day, slot = entry["day"], entry["slot"]
     if mode == "off":
         return "validated"
+    if mode in ("inbox", "direct") and not tiktok.has_credentials():
+        fb = cfg["publishing"].get("fallback_without_tiktok", "artifact")
+        log.warning("credenciais do TikTok ausentes: entregando no modo '%s'", fb)
+        entry["mode"] = mode = fb
+        if mode == "off":
+            return "validated"
     if mode == "artifact":
         OUT.mkdir(parents=True, exist_ok=True)
         name = f"{day}_{slot.replace(':', '')}_{entry['topic']}"
@@ -159,8 +165,18 @@ def _deliver(cfg, state, entry, final: Path, caption: str, mode: str) -> str:
     state.set_slot(day, slot, status="publishing", video_sha=entry["video_sha"])
     state.save()
     git_checkpoint(f"publicando {day} {slot}")
-    res = tiktok.publish(cfg, final, caption, mode)
+    try:
+        res = tiktok.publish(cfg, final, caption, mode)
+    except tiktok.PendingDraftsFull as e:
+        # 5 rascunhos sem publicar: não insiste, espera você publicar os pendentes
+        entry["reason"] = str(e)
+        notify.issue(cfg, f"⚠️ Rascunhos acumulados ({day} {slot})",
+                     "O TikTok aceita no máximo 5 rascunhos sem publicar em 24 h. "
+                     "Abra o app do TikTok e publique (ou apague) os rascunhos pendentes.")
+        return "skipped"
     entry.update(res)
+    if mode == "inbox":
+        notify.draft_ready(cfg, entry, caption)
     return "published"
 
 

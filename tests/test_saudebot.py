@@ -130,3 +130,31 @@ def test_gemini_429_pauses_instead_of_retrying(monkeypatch, cfg, tmp_state):
     with pytest.raises(QuotaExceeded):
         g.generate_json("s", "p")
     assert len(calls) == 1 and st.paused_until("gemini") is not None
+
+
+def _entry():
+    return {"day": "2026-12-18", "slot": "09:00", "topic": "sono_7h", "title": "t", "video_sha": "x"}
+
+
+def test_inbox_without_credentials_falls_back_to_artifact(monkeypatch, cfg, tmp_path, tmp_state):
+    from saudebot import pipeline
+    for k in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(pipeline, "OUT", tmp_path / "out")
+    video = tmp_path / "v.mp4"
+    video.write_bytes(b"0")
+    e = _entry()
+    assert pipeline._deliver(cfg, tmp_state[0], e, video, "legenda", "inbox") == "delivered"
+    assert e["mode"] == "artifact"
+
+
+def test_pending_drafts_full_skips_without_error(monkeypatch, cfg, tmp_path, tmp_state):
+    from saudebot import pipeline, tiktok as tk
+    monkeypatch.setattr(tk, "has_credentials", lambda: True)
+
+    def full(*a, **k):
+        raise tk.PendingDraftsFull("cheio")
+    monkeypatch.setattr(tk, "publish", full)
+    video = tmp_path / "v.mp4"
+    video.write_bytes(b"0")
+    assert pipeline._deliver(cfg, tmp_state[0], _entry(), video, "legenda", "inbox") == "skipped"
