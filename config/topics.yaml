@@ -138,7 +138,7 @@ topics:
 
   - id: obesidade_doenca_cronica
     title: "Obesidade é uma doença crônica, não falta de força de vontade"
-    keywords_pt: [obesidade, peso, preconceito, gordofobia, tratamento]
+    keywords_pt: [obesidade, preconceito, gordofobia, estigma do peso]
     media_query: [doctor talking patient, supportive conversation, healthy walk]
     pubmed_query: "obesity chronic disease management"
     facts:
