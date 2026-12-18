@@ -2,6 +2,11 @@
   "pauses": {},
   "slots": {
     "2026-12-18": {
+      "19:00": {
+        "attempts": 1,
+        "status": "delivered",
+        "updated": "2026-12-18T23:22:47+00:00"
+      },
       "manual-2000": {
         "attempts": 1,
         "status": "delivered",
@@ -11,7 +16,7 @@
   },
   "usage": {
     "2026-12-18": {
-      "gemini": 2
+      "gemini": 4
     }
   }
 }
