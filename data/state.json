@@ -171,6 +171,11 @@
         "attempts": 1,
         "status": "rejected",
         "updated": "2026-12-28T12:45:29+00:00"
+      },
+      "13:00": {
+        "attempts": 1,
+        "status": "delivered",
+        "updated": "2026-12-28T16:42:10+00:00"
       }
     }
   },
@@ -206,7 +211,7 @@
       "gemini": 8
     },
     "2026-12-28": {
-      "gemini": 2
+      "gemini": 4
     }
   }
 }
