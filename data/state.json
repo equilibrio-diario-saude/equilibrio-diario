@@ -227,6 +227,11 @@
         "attempts": 1,
         "status": "rejected",
         "updated": "2027-01-02T12:33:32+00:00"
+      },
+      "13:00": {
+        "attempts": 1,
+        "status": "delivered",
+        "updated": "2027-01-02T16:28:40+00:00"
       }
     }
   },
@@ -277,7 +282,7 @@
       "gemini": 7
     },
     "2027-01-02": {
-      "gemini": 2
+      "gemini": 4
     }
   }
 }
